@@ -1,0 +1,150 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Metrox AI</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #10131c;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  padding: 22px;
+  border-bottom: 1px solid #303747;
+  font-size: 23px;
+  font-weight: bold;
+}
+
+header span {
+  color: #8b9cff;
+}
+
+main {
+  padding: 20px;
+  height: calc(100vh - 145px);
+  overflow-y: auto;
+}
+
+.welcome {
+  margin-top: 90px;
+  text-align: center;
+}
+
+.welcome h1 {
+  font-size: 30px;
+}
+
+.welcome p {
+  color: #aab1c0;
+}
+
+#messages {
+  padding-bottom: 15px;
+}
+
+.message {
+  padding: 13px;
+  margin: 12px 0;
+  border-radius: 14px;
+  background: #252c3c;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.user {
+  background: #394b85;
+  margin-left: 35px;
+}
+
+.assistant {
+  margin-right: 35px;
+}
+
+footer {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  padding: 12px;
+  display: flex;
+  gap: 8px;
+  background: #171c28;
+}
+
+input {
+  flex: 1;
+  min-width: 0;
+  padding: 14px;
+  border-radius: 12px;
+  border: 1px solid #414b60;
+  background: #252c3c;
+  color: white;
+  font-size: 15px;
+}
+
+button {
+  padding: 12px 17px;
+  border: none;
+  border-radius: 12px;
+  background: #758aff;
+  color: white;
+  font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<header>Metrox<span>-ai</span></header>
+
+<main id="chat">
+  <div class="welcome" id="welcome">
+    <h1>Hello, I'm Metrox AI</h1>
+    <p>Your personal AI assistant.</p>
+  </div>
+  <div id="messages"></div>
+</main>
+
+<footer>
+  <input id="prompt" placeholder="Ask Metrox anything...">
+  <button onclick="sendMessage()">Send</button>
+</footer>
+
+<script>
+function sendMessage() {
+  const input = document.getElementById("prompt");
+  const text = input.value.trim();
+
+  if (!text) return;
+
+  document.getElementById("welcome").style.display = "none";
+
+  const messages = document.getElementById("messages");
+
+  const userMessage = document.createElement("div");
+  userMessage.className = "message user";
+  userMessage.textContent = text;
+  messages.appendChild(userMessage);
+
+  const reply = document.createElement("div");
+  reply.className = "message assistant";
+  reply.textContent = "Hello! I'm Metrox AI. AI connection will be added in the next development step.";
+  messages.appendChild(reply);
+
+  input.value = "";
+  document.getElementById("chat").scrollTop =
+    document.getElementById("chat").scrollHeight;
+}
+</script>
+
+</body>
+</html>
